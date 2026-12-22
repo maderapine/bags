@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bags">
+<meta name="theme-color" content="#F3F5F9">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bags</title>
+<style>
+:root{--bg:#F3F5F9;--surface:#fff;--track:#E6EBF1;--ink:#0F1B2D;--muted:#64748B;--line:#E2E8F0;--navy:#102D40;--teal:#62DBC1;--teal-soft:#DDF6F0;--hero-muted:#A9C3D3;--warn:#92400E;--warn-soft:#FEF3C7;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 108px) calc(env(safe-area-inset-left) + 20px);max-width:640px;margin:0 auto}
+.page[hidden]{display:none}
+.over{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+h1{font-size:32px;line-height:1.1;margin:2px 0 2px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:18px 20px 20px}
+.hero .over{color:var(--teal)}
+.hero .big{font-size:44px;font-weight:700;line-height:1.1;margin:2px 0}
+.hero .meta{color:var(--hero-muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.tile b{display:block;font-size:22px;margin-top:4px;font-weight:650}
+.note{font-size:12px;color:var(--muted);margin:10px 4px 0}
+h2{font-size:18px;margin:24px 0 10px;font-weight:650}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:0 18px;border-radius:16px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.accent{background:var(--teal);color:var(--navy)}
+.btn.tonal{background:var(--teal-soft);color:var(--navy)}
+.btn.outline{background:var(--surface);color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:#FDECEC;color:#B42318}
+.btn:active{filter:brightness(.95)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mt{margin-top:12px}
+.link{color:var(--navy);font-weight:600;font-size:14px;padding:6px 4px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.seg{display:flex;background:var(--track);border-radius:14px;padding:4px}
+.seg button{flex:1;padding:9px 0;border-radius:11px;color:var(--muted);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--navy)}
+.dnav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.arrow{width:44px;height:44px;border-radius:22px;background:var(--surface);border:1px solid var(--line);font-size:24px;color:var(--navy);line-height:1;padding-bottom:3px;flex:none}
+.dcenter{flex:1;text-align:center;position:relative;padding:6px 0;border-radius:14px}
+.dcenter strong{display:block;font-size:18px;font-weight:650}
+.dcenter small{color:var(--muted);font-size:12px}
+.dcenter input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0}
+.shift{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;width:100%;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.shift .l{flex:1}
+.shift .l strong{display:block;font-size:16px;font-weight:650}
+.shift .l span{font-size:13px;color:var(--muted)}
+.shift .r{text-align:right}
+.shift .r strong{display:block;font-size:20px;color:var(--navy);font-weight:650}
+.shift .r span{font-size:12px;color:var(--muted)}
+.shift .chev{color:var(--muted);font-size:22px}
+.empty{text-align:center;padding:22px}
+.empty strong{display:block}
+.empty span{color:var(--muted);font-size:14px}
+</style>
+<section class="page" id="reports">
+ <div class="over">BAGS</div>
+ <h1>Reports</h1>
+ <p class="sub">Your shifts at a glance</p>
+ <div class="seg" id="seg">
+  <button data-p="0" aria-pressed="true">Day</button><button data-p="1">Week</button><button data-p="2">Month</button><button data-p="3">Year</button>
+ </div>
+ <div class="dnav">
+  <button class="arrow" id="rPrev" aria-label="Previous period">‹</button>
+  <label class="dcenter"><strong id="rLabel"></strong><small>Tap to pick a date</small><input type="date" id="rDate" aria-label="Pick a date"></label>
+  <button class="arrow" id="rNext" aria-label="Next period">›</button>
+ </div>
+ <div id="rBody" class="mt"></div>
+ <button class="btn outline mt" id="exportBtn">Export CSV</button>
+</section>
+
+<section class="page" id="pay" hidden>
+ <div class="over">BAGS</div>
+ <h1>Pay</h1>
+ <p class="sub">Hours, wages and tips per pay period</p>
+ <div class="dnav" style="margin-top:0">
+  <button class="arrow" id="pPrev" aria-label="Previous pay period">‹</button>
+  <button class="dcenter" id="pNow"><strong id="pLabel"></strong><small id="pCaption"></small></button>
+  <button class="arrow" id="pNext" aria-label="Next pay period">›</button>
+ </div>
+ <div id="pBody" class="mt"></div>
+</section>
+
+<style>
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 16px;font-size:16px;resize:vertical}
+</style>
+<section class="page" id="import" hidden>
+ <div class="over">BAGS</div>
+ <h1>Import</h1>
+ <p class="sub">Add a shift report from your email</p>
+ <textarea id="paste" placeholder="Paste the complete shift report here" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+ <button class="btn tonal mt" id="pasteBtn">Paste from clipboard</button>
+ <button class="btn primary mt" id="saveBtn">Save report</button>
+ <p class="note" style="text-align:center">Duplicate reports are skipped automatically by session ID.</p>
+</section>
+
+<style>
+.steps{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+.steps li{display:flex;gap:12px;margin-top:12px;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:12px;background:var(--teal-soft);color:var(--navy);font-weight:650;font-size:13px;display:grid;place-items:center}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;text-align:right}
+.kv+.kv{border-top:1px solid var(--line)}
+.phoneline{display:block;width:100%;text-align:left;color:#fff;font-size:30px;font-weight:700;line-height:1.2;padding:2px 0;overflow-wrap:anywhere}
+.phoneline small{display:block;font-size:13px;font-weight:400;color:var(--hero-muted)}
+.idline{color:var(--hero-muted);font-size:14px;padding:4px 0;text-align:left}
+</style>
+<section class="page" id="clock" hidden>
+ <div class="over">BAGS</div>
+ <h1>Time clock</h1>
+ <p class="sub">Call, listen, then record your punch</p>
+ <div class="hero">
+  <div class="over">TIME CLOCK LINE</div>
+  <button class="phoneline" id="phoneLine"></button>
+  <button class="idline" id="idLine"></button>
+  <a class="btn accent mt" id="callBtn" href="#clock">
+   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+   <span id="callText">Call time clock</span>
+  </a>
+ </div>
+ <div class="card mt">
+  <strong>How it works</strong>
+  <ol class="steps" id="steps"></ol>
+ </div>
+ <button class="btn primary mt" id="punchBtn">Record confirmed punch</button>
+ <div class="card mt" id="punches"></div>
+</section>
+
+</main>
+
+<style>
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 8px);z-index:5}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;color:var(--muted);font-size:12px;font-weight:600}
+.tabbar .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current=page]{color:var(--navy)}
+.tabbar button[aria-current=page] .pill{background:var(--teal-soft)}
+</style>
+<nav class="tabbar" aria-label="Sections">
+ <button data-tab="reports" aria-current="page"><span class="pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg></span>Reports</button>
+ <button data-tab="pay"><span class="pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span>Pay</button>
+ <button data-tab="import"><span class="pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span>Import</button>
+ <button data-tab="clock"><span class="pill"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>Clock</button>
+</nav>
+
+<style>
+.backdrop{position:fixed;inset:0;background:rgba(15,27,45,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.backdrop[hidden]{display:none}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:85vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px)}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.sheet p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.sheet .over{color:var(--navy);margin-top:16px}
+.sheet input{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin:6px 0 4px;background:var(--bg)}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+</style>
+<div class="backdrop" id="sheetWrap" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+// ---------- Settings ----------
+const FIRST_PERIOD = new Date(2026, 10, 7);   // Nov 7, 2026 — pay periods are 14 days from here
+const PERIOD_DAYS = 14;
+const DEFAULT_WAGE = 11.98;
+
+// ---------- Storage (this phone only) ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('bags.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('bags.' + k, JSON.stringify(v)); return true; } catch (e) { toast('Could not save on this device'); return false; } }
+};
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- Parser (same rules as the Android app) ----------
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const grab = (re, x) => { const m = re.exec(x); return m && m[1] != null ? m[1].trim() : ''; };
+const num = v => { const n = parseFloat(String(v).replace(/[,$]/g, '')); return isNaN(n) ? 0 : n; };
+const int = v => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
+function parse(raw) {
+  const money = label => num(grab(new RegExp(reEsc(label) + '(?:\\(\\d+\\))?:\\s*\\$?([\\d,.]+)'), raw));
+  const i = raw.indexOf('BAGS:'); const after = i < 0 ? '' : raw.slice(i + 5);
+  const j = after.indexOf('Total revenue:'); const bagText = j < 0 ? after : after.slice(0, j);
+  const tiers = [...bagText.matchAll(/\$(\d+(?:\.\d+)?),\s*(\d+)\s+customers?:\s*\$?[\d,.]+\s*/g)]
+    .map(m => ({ price: num(m[1]), customers: int(m[2]), revenue: num(m[1]) * int(m[2]) }));
+  const cards = {};
+  for (const m of raw.matchAll(/(American Express|Visa|Master Card|Discover)\((\d+)\):\s*\$?([\d,.]+)/g)) cards[m[1]] = num(m[3]);
+  const s = {
+    id: grab(/Sess Id:\s*(\S+)/, raw),
+    cashier: grab(/Cashier Name:\s*(.*?)\s+Cashier Username:/, raw),
+    start: grab(/Sess Start:\s*(.*?)\s+Sess End:/, raw),
+    end: grab(/Sess End:\s*(.*?)\s+Collection/, raw),
+    cardAmount: money('Credit Card'), mobileAmount: money('Mobile Payment'),
+    tips: money('Total Tips Collected'), failed: int(grab(/Failed Payments:\s*(\d+)/, raw)),
+    tiers, bagRevenue: money('Total revenue'), cards, raw
+  };
+  s.total = s.cardAmount + s.mobileAmount;
+  s.customers = tiers.reduce((a, t) => a + t.customers, 0);
+  s.bags = s.bagRevenue / 3;
+  s.startDT = toDT(s.start); s.endDT = toDT(s.end);
+  return s;
+}
+
+// ---------- Dates & formatting ----------
+function toDT(t) { const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(t || ''); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : null; }
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const daysBetween = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fromKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtD = (d, o) => d.toLocaleDateString('en-US', o);
+const fmtT = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const number = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '');
+const rounded = sec => Math.round(sec / 1800) * 1800;               // nearest half hour
+const hm = sec => { const m = Math.round(sec / 60); return `${Math.floor(m / 60)}h ${m % 60}m`; };
+const roundTime = d => { const b = day0(d); return new Date(b.getTime() + rounded((d - b) / 1000) * 1000); };
+const shiftSecs = s => (s.startDT && s.endDT && s.endDT >= s.startDT) ? (s.endDT - s.startDT) / 1000 : null;
+
+// ---------- Data ----------
+const shiftsMap = () => store.get('shifts', {});
+const allShifts = () => Object.values(shiftsMap()).map(raw => { try { return parse(raw); } catch (e) { return null; } }).filter(s => s && s.startDT);
+const wage = () => { const w = parseFloat(store.get('wage', DEFAULT_WAGE)); return w > 0 ? w : DEFAULT_WAGE; };
+const empId = () => String(store.get('employeeId', '') || '').trim();
+
+// Work days: first sign-on to last sign-off, both rounded to the nearest half hour.
+function workDays(shifts) {
+  const by = {};
+  for (const s of shifts) { if (!s.endDT) continue; (by[key(s.startDT)] ||= []).push(s); }
+  return Object.entries(by).map(([k, list]) => {
+    const first = roundTime(new Date(Math.min(...list.map(s => s.startDT))));
+    const last = roundTime(new Date(Math.max(...list.map(s => s.endDT))));
+    return { date: fromKey(k), first, last, sessions: list.length, secs: Math.max(0, (last - first) / 1000), tips: list.reduce((a, s) => a + s.tips, 0) };
+  }).sort((a, b) => a.date - b.date);
+}
+
+// ---------- UI helpers ----------
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 2600); }
+function sheet(html, actions) {
+  const s = $('sheet');
+  s.innerHTML = html + (actions || []).map((a, i) => `<button class="btn ${a.style || 'outline'} mt" data-a="${i}">${esc(a.label)}</button>`).join('');
+  s.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = actions[+b.dataset.a], vals = {}; s.querySelectorAll('input').forEach(i => vals[i.id] = i.value); if (!a.keep) closeSheet(); a.run && a.run(vals); });
+  $('sheetWrap').hidden = false;
+  const f = s.querySelector('input'); if (f) setTimeout(() => f.focus(), 50);
+}
+function closeSheet() { $('sheetWrap').hidden = true; $('sheet').innerHTML = ''; }
+$('sheetWrap').onclick = e => { if (e.target.id === 'sheetWrap') closeSheet(); };
+const tiles = list => `<div class="grid">${list.map(([k, v]) => `<div class="tile"><div class="over">${k}</div><b>${esc(v)}</b></div>`).join('')}</div>`;
+const kv = (k, v) => `<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+
+// ---------- Tabs ----------
+let tab = store.get('tab', 'reports');
+function show(t) {
+  tab = t; store.set('tab', t);
+  document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== t);
+  document.querySelectorAll('.tabbar button').forEach(b => b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (t === 'reports') renderReports(); if (t === 'pay') renderPay(); if (t === 'clock') renderClock();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => show(b.dataset.tab));
+
+// ---------- Reports ----------
+let period = 0, anchor = day0(new Date());
+function range() {
+  let s;
+  if (period === 0) s = anchor;
+  else if (period === 1) s = addDays(anchor, -((anchor.getDay() + 6) % 7));   // Monday
+  else if (period === 2) s = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  else s = new Date(anchor.getFullYear(), 0, 1);
+  const e = period === 0 ? addDays(s, 1) : period === 1 ? addDays(s, 7) : period === 2 ? new Date(s.getFullYear(), s.getMonth() + 1, 1) : new Date(s.getFullYear() + 1, 0, 1);
+  return [s, e];
+}
+function move(step) {
+  anchor = period === 0 ? addDays(anchor, step) : period === 1 ? addDays(anchor, 7 * step)
+    : period === 2 ? new Date(anchor.getFullYear(), anchor.getMonth() + step, Math.min(anchor.getDate(), 28)) : new Date(anchor.getFullYear() + step, anchor.getMonth(), Math.min(anchor.getDate(), 28));
+  renderReports();
+}
+$('rPrev').onclick = () => move(-1); $('rNext').onclick = () => move(1);
+$('rDate').onchange = e => { if (e.target.value) { anchor = fromKey(e.target.value); renderReports(); } };
+document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { period = +b.dataset.p; renderReports(); });
+
+let lpTimer;
+addEventListener('scroll', () => clearTimeout(lpTimer), { passive: true });
+function renderReports() {
+  document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === period));
+  const [s, e] = range();
+  $('rLabel').textContent = period === 0 ? fmtD(s, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+    : period === 1 ? `${fmtD(s, { month: 'short', day: 'numeric' })} – ${fmtD(addDays(e, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
+    : period === 2 ? fmtD(s, { month: 'long', year: 'numeric' }) : String(s.getFullYear());
+  $('rDate').value = key(anchor);
+  const shifts = allShifts().filter(x => x.startDT >= s && x.startDT < e).sort((a, b) => b.startDT - a.startDT);
+  const secs = workDays(shifts).reduce((a, d) => a + d.secs, 0), hours = secs / 3600;
+  const bags = shifts.reduce((a, x) => a + x.bags, 0);
+  const sum = f => shifts.reduce((a, x) => a + f(x), 0);
+  let h = `<div class="hero"><div class="over">BAGS CHECKED</div><div class="big">${number(bags)}</div>
+    <div class="meta">${hours > 0 ? number(bags / hours) : '—'} bags / hour  ·  ${shifts.length} ${shifts.length === 1 ? 'shift' : 'shifts'}</div></div>`;
+  h += tiles([['HOURS WORKED', hm(secs)], ['TIPS', money(sum(x => x.tips))], ['BAG REVENUE', money(sum(x => x.bagRevenue))],
+    ['CUSTOMERS', String(sum(x => x.customers))], ['COLLECTED', money(sum(x => x.total))], ['FAILED PAYMENTS', String(sum(x => x.failed))]]);
+  h += `<p class="note">Hours count from first sign-on to last sign-off each day, with both times rounded to the nearest half hour. Press and hold a shift to delete it.</p><h2>Shifts</h2>`;
+  h += shifts.length ? shifts.map(x => `<button class="shift" data-id="${esc(x.id)}"><span class="l"><strong>${fmtD(x.startDT, { weekday: 'short', month: 'short', day: 'numeric' })}</strong>
+      <span>${fmtT(x.startDT)} → ${x.endDT ? fmtT(x.endDT) : '—'}  ·  ${shiftSecs(x) != null ? hm(rounded(shiftSecs(x))) : '—'}</span></span>
+      <span class="r"><strong>${number(x.bags)}</strong><span>bags</span></span><span class="chev">›</span></button>`).join('')
+    : `<div class="card empty"><strong>No shifts in this period</strong><span>Pick another date, or import a report from the Import tab.</span></div>`;
+  $('rBody').innerHTML = h;
+  $('rBody').querySelectorAll('.shift').forEach(b => {
+    const s = shifts.find(x => x.id === b.dataset.id); let held = false, sx = 0, sy = 0;
+    const fire = () => { if (held) return; held = true; clearTimeout(lpTimer); confirmDelete(s); };
+    b.addEventListener('pointerdown', e => { held = false; sx = e.clientX; sy = e.clientY; clearTimeout(lpTimer); lpTimer = setTimeout(fire, 550); });
+    b.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(lpTimer); });
+    b.addEventListener('pointerup', () => clearTimeout(lpTimer));
+    b.addEventListener('contextmenu', e => { e.preventDefault(); fire(); });
+    b.onclick = () => { if (!held) details(s); };
+  });
+}
+
+function details(s) {
+  const warn = [];
+  if (Math.abs(s.tiers.reduce((a, t) => a + t.revenue, 0) - s.bagRevenue) > 0.01) warn.push("Bag tiers don't add up to total revenue.");
+  const cs = Object.values(s.cards).reduce((a, v) => a + v, 0);
+  if (Object.keys(s.cards).length && Math.abs(cs - s.total) > 0.01) warn.push("Card breakdown doesn't match total collections.");
+  const secs = shiftSecs(s);
+  sheet(`<h3>${fmtD(s.startDT, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</h3>
+    ${warn.length ? `<div class="warnbox">${warn.map(esc).join('<br>')}</div>` : ''}
+    <div class="over">TIME</div>${kv('Start', fmtT(s.startDT))}${kv('End', s.endDT ? fmtT(s.endDT) : '—')}${kv('Session length (rounded)', secs != null ? hm(rounded(secs)) : 'Unavailable')}
+    <div class="over">BAGS</div>${kv('Bags checked', number(s.bags))}${kv('Customers', String(s.customers))}${kv('Bag revenue', money(s.bagRevenue))}
+    ${s.tiers.map(t => kv(`${money(t.price)} × ${t.customers}`, money(t.revenue))).join('')}
+    <div class="over">PAYMENTS</div>${kv('Collections', money(s.total))}${kv('Tips', money(s.tips))}${kv('Failed payments', String(s.failed))}
+    ${Object.entries(s.cards).map(([c, v]) => kv(c, money(v))).join('')}
+    <p class="note" style="margin:14px 0 0">${esc(s.cashier)}<br>${esc(s.id)}</p>`,
+    [{ label: 'Done', style: 'primary' }, { label: 'Delete shift', style: 'danger', run: () => confirmDelete(s) }]);
+}
+
+function confirmDelete(s) {
+  sheet(`<h3>Delete this shift?</h3><p>${fmtD(s.startDT, { weekday: 'short', month: 'short', day: 'numeric' })}  ${fmtT(s.startDT)} → ${s.endDT ? fmtT(s.endDT) : '—'} · ${number(s.bags)} bags</p>
+    <p>This removes it from your reports. You can import the report again later if needed.</p>`,
+    [{ label: 'Delete', style: 'danger', run: () => { const m = shiftsMap(); delete m[s.id]; store.set('shifts', m); toast('Shift deleted'); renderReports(); } }, { label: 'Cancel' }]);
+}
+
+$('exportBtn').onclick = () => {
+  const rows = allShifts().sort((a, b) => a.startDT - b.startDT);
+  const csv = 'session_id,cashier,start,end,collections,tips,failed_payments,customer_count,calculated_bags,bag_revenue\n' +
+    rows.map(s => [s.id, `"${s.cashier.replace(/"/g, '""')}"`, s.start, s.end, s.total, s.tips, s.failed, s.customers, s.bags.toFixed(2), s.bagRevenue].join(',')).join('\n');
+  const file = new File([csv], 'bags-shifts.csv', { type: 'text/csv' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Bags shifts' }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'bags-shifts.csv'; document.body.append(a); a.click(); a.remove();
+};
+
+// ---------- Pay ----------
+const periodOf = d => addDays(FIRST_PERIOD, Math.floor(daysBetween(FIRST_PERIOD, d) / PERIOD_DAYS) * PERIOD_DAYS);
+let payStart = periodOf(day0(new Date()));
+$('pPrev').onclick = () => { payStart = addDays(payStart, -PERIOD_DAYS); renderPay(); };
+$('pNext').onclick = () => { payStart = addDays(payStart, PERIOD_DAYS); renderPay(); };
+$('pNow').onclick = () => { payStart = periodOf(day0(new Date())); renderPay(); };
+
+function renderPay() {
+  const end = addDays(payStart, PERIOD_DAYS - 1), n = Math.floor(daysBetween(FIRST_PERIOD, payStart) / PERIOD_DAYS) + 1, today = day0(new Date());
+  $('pLabel').textContent = `${fmtD(payStart, { month: 'short', day: 'numeric' })} – ${fmtD(end, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+  const name = n >= 1 ? `Pay period ${n}` : 'Earlier pay period';
+  $('pCaption').textContent = name + (today >= payStart && today <= end ? ' · current' : ' · tap for current');
+  const days = workDays(allShifts().filter(s => s.startDT >= payStart && s.startDT < addDays(end, 1)));
+  const secs = days.reduce((a, d) => a + d.secs, 0), w = wage(), wages = secs / 3600 * w, tips = days.reduce((a, d) => a + d.tips, 0);
+  let h = `<div class="hero"><div class="over">ESTIMATED PAY</div><div class="big" style="font-size:40px">${money(wages + tips)}</div>
+    <div class="meta">Wages ${money(wages)}  +  Tips ${money(tips)}</div></div>`;
+  h += tiles([['HOURS', hm(secs)], ['DAYS WORKED', String(days.length)], ['WAGES', money(wages)], ['TIPS', money(tips)]]);
+  h += `<button class="link mt" id="wageBtn">Hourly wage ${money(w)}  ·  tap to change</button>
+    <p class="note" style="margin-top:2px">Hours count from first sign-on to last sign-off each day, with both times rounded to the nearest half hour (6:58 PM → 7:00 PM). Estimate before taxes and deductions.</p><h2>Work days</h2>`;
+  h += days.length ? days.map(d => `<div class="shift"><span class="l"><strong>${fmtD(d.date, { weekday: 'short', month: 'short', day: 'numeric' })}</strong>
+      <span>${fmtT(d.first)} → ${fmtT(d.last)}${d.sessions > 1 ? `  ·  ${d.sessions} sessions` : ''}</span></span>
+      <span class="r"><strong style="font-size:18px">${hm(d.secs)}</strong><span>${money(d.secs / 3600 * w)} + ${money(d.tips)} tips</span></span></div>`).join('')
+    : `<div class="card empty"><strong>No shifts in this pay period</strong><span>Import your shift reports to see your pay here.</span></div>`;
+  $('pBody').innerHTML = h;
+  $('wageBtn').onclick = () => sheet(`<h3>Hourly wage</h3><p>Used to estimate your wages on this phone.</p><input id="wageIn" type="text" inputmode="decimal" value="${w.toFixed(2)}" aria-label="Hourly wage">`,
+    [{ label: 'Save', style: 'primary', run: vals => { const v = parseFloat(String(vals.wageIn || '').replace(',', '.')); if (!(v > 0)) { toast('Enter a wage like 11.98'); return; } store.set('wage', v); renderPay(); } }, { label: 'Cancel' }]);
+}
+
+// ---------- Import ----------
+$('pasteBtn').onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); if (t && t.trim()) $('paste').value = t; else toast('Clipboard is empty.'); }
+  catch (e) { toast('Press and hold the box, then choose Paste.'); $('paste').focus(); }
+};
+$('saveBtn').onclick = () => {
+  const raw = $('paste').value.replace(/\u00a0/g, ' ');
+  let s; try { s = parse(raw); } catch (e) { toast('Could not read that report.'); return; }
+  if (!raw.includes('Sess Id:') || !s.id || !s.start || !s.end || !raw.includes('Total revenue:') ) { toast('Report is incomplete. Check session ID, times, and total revenue.'); return; }
+  if (!s.startDT || !s.endDT) { toast('Could not read the start or end time in this report.'); return; }
+  const m = shiftsMap(); if (m[s.id]) { toast('Duplicate session ignored: ' + s.id); return; }
+  m[s.id] = raw; if (!store.set('shifts', m)) return;
+  $('paste').value = ''; toast('Saved ' + s.id); anchor = day0(s.startDT); period = 0; show('reports');
+};
+
+// ---------- Clock ----------
+function editId(then) {
+  sheet(`<h3>Your employee ID</h3><p>Enter the ID you use for the time clock. It's saved only on this phone.</p><input id="idIn" type="text" inputmode="numeric" pattern="[0-9]*" value="${esc(empId())}" aria-label="Employee ID">`,
+    [{ label: 'Save', style: 'primary', run: vals => { const v = String(vals.idIn || '').replace(/\D/g, ''); if (!v) { toast('Please enter your employee ID.'); return; } store.set('employeeId', v); renderClock(); toast('Employee ID saved'); then && then(); } }, { label: 'Cancel' }]);
+}
+// The time clock number is never in this page: each person adds it, and it stays on their phone.
+const phone = () => String(store.get('clockPhone', '') || '');
+const showPhone = v => { const d = v.replace(/^\+?1(?=\d{10}$)/, ''); return /^\d{10}$/.test(d) ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : v; };
+function editPhone(then) {
+  const has = !!phone();
+  sheet(`<h3>Time clock number</h3><p>Enter the phone number you call to clock in and out. It's saved only on this phone.</p><input id="phoneIn" type="tel" inputmode="tel" autocomplete="off" placeholder="Phone number" value="${esc(phone() && showPhone(phone()))}" aria-label="Time clock phone number">`,
+    [{ label: 'Save', style: 'primary', run: vals => {
+      const t = String(vals.phoneIn || '').trim(), v = (t.startsWith('+') ? '+' : '') + t.replace(/\D/g, '');
+      if (v.replace('+', '').length < 7 || v.length > 16) { toast('Enter the full phone number.'); return; }
+      if (!store.set('clockPhone', v)) return; renderClock(); toast('Number saved'); then && then(); } },
+     ...(has ? [{ label: 'Remove number', style: 'danger', run: () => { store.set('clockPhone', ''); renderClock(); toast('Number removed'); } }] : []), { label: 'Cancel' }]);
+}
+$('phoneLine').onclick = () => editPhone();
+$('idLine').onclick = () => editId();
+function call() {
+  if (!phone()) return editPhone(call);
+  if (!empId()) return editId(call);
+  location.href = 'tel:' + phone();
+}
+$('callBtn').onclick = e => { if (!phone() || !empId()) { e.preventDefault(); call(); } };
+$('punchBtn').onclick = () => sheet(`<h3>Record a confirmed punch?</h3><p>Only record this after you hear the company confirm the punch. The timestamp is your phone's current time.</p>`,
+  [{ label: 'Confirmed', style: 'primary', run: () => { const d = new Date(); const stamp = `${key(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`; store.set('punches', [stamp, ...store.get('punches', [])]); renderClock(); toast('Punch recorded'); } }, { label: 'Cancel' }]);
+const punchRow = p => { const d = toDT(p); return d ? kv(fmtD(d, { weekday: 'short', month: 'short', day: 'numeric' }), fmtT(d)) : kv(p, ''); };
+function renderClock() {
+  const id = empId(), label = id || 'your ID';
+  const ph = phone();
+  $('phoneLine').innerHTML = ph ? `${esc(showPhone(ph))}<small>Tap to change</small>` : 'No number yet<small>Tap to add your time clock number</small>';
+  $('callBtn').href = ph ? 'tel:' + ph : '#clock';
+  $('callText').textContent = ph ? 'Call time clock' : 'Add number and call';
+  $('idLine').textContent = id ? `Employee ID  ${id}  ·  tap to change` : 'Employee ID  not set  ·  tap to add';
+  $('steps').innerHTML = ['Tap Call and turn on speaker.', `When asked for your ID, enter ${esc(label)}# on the keypad.`, 'At the next prompt, press 1.', "Listen for the company's confirmation."].map(t => `<li>${t}</li>`).join('');
+  const all = store.get('punches', []);
+  $('punches').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>Recent punches</strong>${all.length > 5 ? '<button class="link" id="allP">See all</button>' : ''}</div>`
+    + (all.length ? all.slice(0, 5).map(punchRow).join('') : '<p class="note" style="margin:8px 0 0">None yet</p>');
+  if ($('allP')) $('allP').onclick = () => sheet(`<h3>Punch history</h3>${all.map(punchRow).join('')}`, [{ label: 'Done', style: 'primary' }]);
+}
+
+// If the app was left open overnight, move "today" and the current pay period forward.
+let lastDay = day0(new Date());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const now = day0(new Date()); if (+now === +lastDay) return;
+  if (+anchor === +lastDay) anchor = now;
+  if (+payStart === +periodOf(lastDay)) payStart = periodOf(now);
+  lastDay = now; if (tab === 'reports') renderReports(); if (tab === 'pay') renderPay();
+});
+
+show(['reports', 'pay', 'import', 'clock'].includes(tab) ? tab : 'reports');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
