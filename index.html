@@ -291,7 +291,7 @@ let period = 0, anchor = day0(new Date());
 function range() {
   let s;
   if (period === 0) s = anchor;
-  else if (period === 1) s = addDays(anchor, -((anchor.getDay() + 6) % 7));   // Monday
+  else if (period === 1) s = addDays(anchor, -((anchor.getDay() + 1) % 7));   // Saturday, like the pay periods
   else if (period === 2) s = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
   else s = new Date(anchor.getFullYear(), 0, 1);
   const e = period === 0 ? addDays(s, 1) : period === 1 ? addDays(s, 7) : period === 2 ? new Date(s.getFullYear(), s.getMonth() + 1, 1) : new Date(s.getFullYear() + 1, 0, 1);
